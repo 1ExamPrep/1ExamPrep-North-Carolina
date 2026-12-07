@@ -1009,7 +1009,7 @@ def main():
     urls = "".join(f"<url><loc>{SITE}{pg['path']}</loc><lastmod>{CHECKED}</lastmod></url>" for pg in pages)
     open(os.path.join(OUT, "sitemap.xml"), "w").write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
     open(os.path.join(OUT, "robots.txt"), "w").write(
-        "User-agent: *\nAllow: /\n\n" + "".join(f"User-agent: {b}\nAllow: /\n\n" for b in ("GPTBot", "ClaudeBot", "Google-Extended", "PerplexityBot", "Bingbot")) + f"Sitemap: {SITE}/sitemap.xml\n")
+        "User-agent: *\nAllow: /\nDisallow: /*.md$\n\n" + "".join(f"User-agent: {b}\nAllow: /\n\n" for b in ("GPTBot", "ClaudeBot", "Google-Extended", "PerplexityBot")) + "User-agent: Bingbot\nAllow: /\nDisallow: /*.md$\n\n" + f"Sitemap: {SITE}/sitemap.xml\n")
     lic_lines = "\n".join(f"- [{l['name']}]({SITE}/{l['slug']}/): {counts[l['slug']]} packages from {money(prices[l['slug']])}. {l['scope']}" for l in live)
     blog_lines = "\n".join(f"- [{x['title']}]({SITE}/blog/{x['slug']}/): {x['excerpt']}" for x in POSTS)
     llms = f"""# {BRAND}
