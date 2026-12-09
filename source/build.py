@@ -1054,3 +1054,14 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# --- Trust badges under the main Buy now button on every product page (tools/trust_badges.py, same file on every 1 Exam Prep site) ---
+if __name__ == "__main__":
+    try:
+        import sys as _tb_sys
+        _tb_sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools"))
+        import trust_badges as _tb
+        _tb.inject_all(OUT)
+    except Exception as _tb_err:  # never let the badges stop a build
+        print("Trust badges skipped:", _tb_err)
