@@ -147,6 +147,7 @@ def main():
     for d, _, fs in os.walk(SITE_DIR):
         for f in fs:
             if f == "index.html":
+                if 'class="edition-note"' in open(os.path.join(d, f), encoding="utf-8").read(): continue  # canonical points to the current listing (tools/site_integrity.py); not graded
                 res.append(check(os.path.join(d, f)))
     bad = [r for r in res if r[3]]
     opps = [r for r in res if r[4]]
